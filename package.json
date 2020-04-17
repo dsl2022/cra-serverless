@@ -3,10 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
+    "dotenv": "^8.2.0",
     "koa": "^2.11.0",
     "koa-route": "^3.2.0",
     "koa-router": "^8.0.6",
     "koa-static": "^5.0.0",
+    "node-fetch": "^3.3.2",
     "react": "^16.12.0",
     "react-dom": "^16.12.0",
     "react-helmet-async": "^1.0.4",
@@ -16,13 +18,13 @@
     "styled-components": "^5.0.0"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
+    "start": "node init && react-scripts start",
+    "build": "node init && react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
     "clean:server": "rimraf .server",
-    "run:local": "npx ts-node --project tsconfig.server.json server/handler/local.ts",
-    "build:server": "tsc --project tsconfig.server.json",
+    "run:local": "node init && npx ts-node --project tsconfig.server.json server/handler/local.ts",
+    "build:server": "node init && tsc --project tsconfig.server.json",
     "cdn:invalidate": "aws cloudfront create-invalidation --distribution-id $DISTRIBUTION_ID --paths \"/*\"",
     "package:server": "cp -rf build .server/build; yarn install --prod --silent --no-lockfile --non-interactive --modules-folder .server/node_modules",
     "cdk": "cdk"
